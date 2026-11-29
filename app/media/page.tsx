@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { connection } from 'next/server';
-import MediaRegistration from './MediaRegistration';
-import { MEDIA_DEADLINE, mediaRegistrationOpen } from '@/lib/media';
+import SelfRegistration from '@/components/registration/SelfRegistration';
+import { SELF_REGISTRATION, isOpen } from '@/lib/selfRegistration';
 
 export const metadata: Metadata = {
   title: 'Media registration',
@@ -13,10 +13,19 @@ export default async function MediaPage() {
   // Render per request so the page closes on time instead of being cached as
   // open from build time.
   await connection();
+  const config = SELF_REGISTRATION.media;
   return (
-    <MediaRegistration
-      initiallyOpen={mediaRegistrationOpen()}
-      deadline={MEDIA_DEADLINE.toISOString()}
+    <SelfRegistration
+      categories={config.categories}
+      initiallyOpen={isOpen(config)}
+      deadline={config.deadline.toISOString()}
+      eyebrow="Media Accreditation"
+      title="Media registration"
+      intro="Journalists and media crews covering the conference can register here. Please include a clear profile photo."
+      closedTitle="Media registration has closed"
+      closedMessage="Media registration has closed. For accreditation enquiries, please contact the organising committee."
+      successTitle="Media registration received"
+      successMessage="Thank you. Your accreditation request has been received and a confirmation email is on its way."
     />
   );
 }

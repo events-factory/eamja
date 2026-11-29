@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { SMARTEVENT_API_URL, EVENT_CODE } from '@/lib/smartevent';
-import { MEDIA_CATEGORY_ID, mediaRegistrationOpen } from '@/lib/media';
+import { categoryClosed } from '@/lib/selfRegistration';
 
 // Endpoints that SmartEvent expects as multipart form data, with the event
 // code carried in the body rather than a header.
@@ -89,11 +89,10 @@ async function proxyRequest(
         const incomingFormData = await request.clone().formData();
         if (
           path.includes('Register-Delegate') &&
-          incomingFormData.get('ticket_id') === String(MEDIA_CATEGORY_ID) &&
-          !mediaRegistrationOpen()
+          categoryClosed(incomingFormData.get('ticket_id') as string | null)
         ) {
           return NextResponse.json(
-            { success: false, message: ['Media registration has closed.'] },
+            { success: false, message: ['Registration has closed.'] },
             { status: 403 },
           );
         }
