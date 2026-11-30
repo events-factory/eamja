@@ -26,7 +26,7 @@ export const SELF_REGISTRATION = {
       { id: 214, label: 'Protocol' },
       { id: 215, label: 'Technical' },
     ],
-    deadline: new Date('2026-11-30T08:00:00+02:00'),
+    deadline: new Date('2026-11-30T15:00:00+02:00'),
   },
 } satisfies Record<string, SelfRegistrationConfig>;
 
